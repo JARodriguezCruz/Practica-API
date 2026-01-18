@@ -1,0 +1,135 @@
+// Variables
+$primary-color: #ff4757;
+$dark-bg: #0f0f0f;
+$card-bg: #1e1e1e;
+$text-light: #ffffff;
+$text-muted: #a4a4a4;
+$transition: all 0.3s ease;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Globales
+body {
+  font-family: "Inter", sans-serif;
+  background-color: $dark-bg;
+  color: $text-light;
+  margin: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+// Header & Search
+.main-header {
+  padding: 20px 0;
+  background: rgba(0, 0, 0, 0.8);
+  top: 0;
+  z-index: 10;
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    height: 40px;
+  }
+}
+
+.search-box {
+  display: flex;
+  input {
+    padding: 10px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    width: 250px;
+  }
+  button {
+    background: $primary-color;
+    color: white;
+    border: none;
+    padding: 0 15px;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    &:hover {
+      background: darken($primary-color, 10%);
+    }
+  }
+}
+
+// Grid de Anime
+.anime-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 25px;
+  padding: 40px 0;
+}
+
+.anime-card {
+  background: $card-bg;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: $transition;
+  &:hover {
+    transform: translateY(-10px);
+  }
+
+  img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+  }
+
+  .info {
+    padding: 15px;
+    h3 {
+      font-size: 1rem;
+      margin: 0 0 10px;
+      height: 40px;
+      overflow: hidden;
+    }
+    span {
+      color: $primary-color;
+      font-weight: bold;
+    }
+  }
+}
+
+// Side Menu
+.side-menu {
+  position: fixed;
+  left: -300px;
+  top: 0;
+  width: 280px;
+  height: 100%;
+  background: $card-bg;
+  z-index: 100;
+  padding: 40px 20px;
+  transition: $transition;
+  &.active {
+    left: 0;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    .side-link {
+      color: white;
+      text-decoration: none;
+      font-size: 1.2rem;
+      &:hover {
+        color: $primary-color;
+      }
+    }
+  }
+}

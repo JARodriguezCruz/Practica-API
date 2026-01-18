@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv=""X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <title>Anime</title>
+  </head>
+
+  <body>
+    <aside id="side-menu" class="side-menu" aria-hidden="true">
+        <button id="close-side-menu" class="side-menu__close">✕</button>
+        <nav class="side-menu__nav">
+            <h3>Menú</h3>
+            <a href="index.html" class="side-link">Inicio (Top)</a>
+            <a href="movies.html" class="side-link">Películas</a>
+            <a href="upcoming.html" class="side-link">Próximos Estrenos</a>
+        </nav>
+    </aside>
+    
+    <header class="main-header">        
+        <div class="container">
+            <button id="open-side-menu" class="burger-btn">☰</button>
+            <img src="https://www.pngall.com/wp-content/uploads/13/Anime-Logo-PNG-HD-Image.png" alt="Logo AnimeFlow" class="logo" />
+            
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Buscar anime..." />
+                <button id="search-btn">Buscar</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1 id="page-title">Proximos Estrenos</h1>
+            <p>Explora las series mejor valoradas por la comunidad.</p>
+        </section>
+
+        <section id="anime-grid" class="anime-grid">
+            <div class="loader">Cargando...</div>
+        </section>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
